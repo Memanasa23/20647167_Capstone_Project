@@ -1,0 +1,253 @@
+{
+  "application": {
+    "applicant_id": "A1004",
+    "age": 41,
+    "income": 2160000.0,
+    "employment_type": "Salaried",
+    "credit_score": 820,
+    "loan_amount": 4500000.0,
+    "loan_tenure_months": 120,
+    "existing_liabilities": 22000.0,
+    "location": "Mumbai",
+    "application_timestamp": "2026-05-22T09:35:02.194484"
+  },
+  "profile": {
+    "income_stability_score": 0.97,
+    "employment_risk": "Low",
+    "credit_history_summary": "Excellent credit profile: credit score 820, 14 years of credit history, 0 prior defaults, and 3 previously closed loans in good standing. Full 12/12 salary credits received in the last year with perfectly regular consistency.",
+    "application_completeness_flags": [],
+    "notes": "Sneha Iyer presents a very strong applicant profile. With 12 years of employment tenure, regular monthly salary credits across all 12 months of the last year, an 8-year (96-month) bank relationship, and a pristine default history, income stability is near-maximum. KYC is fully verified and all required documents are present. The requested loan amount of \u20b945,00,000 at a stated income of \u20b918,00,000/year (\u20b91,80,000/month) yields a loan-to-annual-income ratio of ~2.5\u00d7, which is well within typical thresholds. Existing liabilities of \u20b922,000/month are modest relative to income. No concerns identified."
+  },
+  "risk": {
+    "debt_to_income_ratio": 0.3306,
+    "credit_score_risk_level": "Low",
+    "loan_amount_risk": "High",
+    "anomaly_detected": false,
+    "anomaly_details": "",
+    "reasoning": "Sneha Iyer's credit score of 820 places her firmly in the 'Low' risk band (750\u2013900), reflecting an excellent credit history with zero defaults and three successfully closed loans. The DTI ratio of 33.06% \u2014 derived from combined monthly obligations of \u20b959,500 (existing liabilities \u20b922,000 + new EMI \u20b937,500) against a monthly income of \u20b91,80,000 \u2014 is classified as 'Medium' risk, indicating manageable but non-trivial debt burden relative to income. The requested loan amount of \u20b945,00,000 falls in the 'High' loan-amount risk band (above \u20b925,00,001), which is the primary risk flag, though it is substantially mitigated by a loan-to-annual-income ratio of ~2.5\u00d7 and strong income stability (score: 0.97). No anomalies were detected across all heuristic checks, and the application is fully complete with KYC verified, making this a strong overall profile with the sole material concern being the absolute loan quantum."
+  },
+  "decision": {
+    "classification": "Approved",
+    "risk_score": 42.36,
+    "confidence_level": 0.88,
+    "key_decision_factors": [
+      "High loan-amount risk (\u20b945,00,000 exceeds \u20b925,00,001 threshold)",
+      "Low credit score risk (score: 820, zero defaults, 14-year credit history)",
+      "Medium DTI risk (33.06% \u2014 above 30% threshold but below 45%)",
+      "Low employment risk (salaried, 12-year tenure, 12/12 monthly salary credits)",
+      "Near-maximum income stability score (0.97)",
+      "Application fully complete \u2014 KYC verified, no missing documents"
+    ],
+    "explanation": "Congratulations, Sneha \u2014 your loan application for \u20b945,00,000 has been Approved with a risk score of 42.36 out of 100 and a high confidence level of 88%. Your excellent credit score of 820, zero prior defaults, and three successfully closed loans place you firmly in the low credit-risk band, while your income stability score of 0.97 reflects 12 uninterrupted years of salaried employment and perfectly consistent monthly salary credits. Your combined monthly obligations of \u20b959,500 against a monthly income of \u20b91,80,000 yield a debt-to-income ratio of 33.06%, which is manageable and classified as medium risk. The only notable flag is the absolute loan quantum of \u20b945,00,000 (classified as high loan-amount risk), but this is substantially offset by a healthy loan-to-annual-income ratio of approximately 2.5\u00d7, making the overall profile very strong."
+  },
+  "compliance": {
+    "action_taken": "Disburse Loan",
+    "notification_sent": true,
+    "case_id": "CASE-C51CD6CD07",
+    "timestamp": "2026-05-22T09:35:47.151027",
+    "summary": "Applicant Sneha Iyer (A1004) applied for a \u20b945,00,000 loan and received an Approved classification with a risk score of 42.36/100 and 88% confidence, driven by an exceptional credit score of 820, zero defaults, near-maximum income stability (0.97), and low employment risk \u2014 with the sole flag being the high absolute loan quantum. An approval notification was dispatched via email and SMS, and a Disburse Loan action has been recorded to initiate fund disbursement."
+  },
+  "audit_trail": [
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:35:02.233697"
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "get_applicant_record",
+      "args": {
+        "applicant_id": "A1004"
+      },
+      "result_preview": "{\"found\": true, \"applicant_id\": \"A1004\", \"full_name\": \"Sneha Iyer\", \"kyc_verified\": true, \"years_of_employment\": 12, \"monthly_income\": 180000, \"salary_credits_last_12m\": 12, \"salary_consistency\": \"Regular\", \"bank_relationship_months\": 96, \"prior_defaults\": 0, \"previous_loans_closed\": 3, \"credit_history_years\": 14, \"missing_documents\": []}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "check_document_completeness",
+      "args": {
+        "applicant_id": "A1004"
+      },
+      "result_preview": "{\"complete\": true, \"missing\": []}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:35:12.803751",
+      "employment_risk": "Low"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:35:12.804973"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_credit_score_band",
+      "args": {
+        "credit_score": 820
+      },
+      "result_preview": "{\"min\": 750, \"max\": 900, \"risk_level\": \"Low\", \"description\": \"Excellent credit history\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_loan_amount_band",
+      "args": {
+        "loan_amount": 4500000
+      },
+      "result_preview": "{\"min\": 2500001, \"max\": 100000000, \"risk_level\": \"High\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "evaluate_dti",
+      "args": {
+        "monthly_income": 180000,
+        "existing_liabilities": 22000,
+        "new_emi": 37500
+      },
+      "result_preview": "{\"dti\": 0.3306, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "detect_anomalies",
+      "args": {
+        "application": {
+          "applicant_id": "A1004",
+          "age": 41,
+          "income": 2160000.0,
+          "employment_type": "Salaried",
+          "credit_score": 820,
+          "loan_amount": 4500000.0,
+          "loan_tenure_months": 120,
+          "existing_liabilities": 22000.0,
+          "location": "Mumbai"
+        }
+      },
+      "result_preview": "{\"anomaly_detected\": false, \"flags\": []}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:35:26.010956",
+      "dti": 0.3306,
+      "anomaly": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:35:26.011930"
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "compute_risk_score",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "High",
+        "dti_risk": "Medium",
+        "employment_risk": "Low",
+        "income_stability_score": 0.97,
+        "anomaly_detected": false,
+        "completeness_score": 1.0
+      },
+      "result_preview": "{\"risk_score\": 42.36}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "extract_key_factors",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "High",
+        "dti_risk": "Medium",
+        "employment_risk": "Low",
+        "anomaly_flags": [],
+        "completeness_flags": []
+      },
+      "result_preview": "{\"key_decision_factors\": [\"High loan-amount risk\"]}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "classify_decision",
+      "args": {
+        "risk_score": 42.36,
+        "anomaly_detected": false,
+        "kyc_verified": true
+      },
+      "result_preview": "{\"classification\": \"Approved\", \"confidence_level\": 0.88, \"reason\": \"risk_score < 55, no anomalies\"}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:35:43.955970",
+      "classification": "Approved",
+      "risk_score": 42.36
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:35:43.956785"
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "open_case",
+      "args": {
+        "applicant_id": "A1004",
+        "classification": "Approved"
+      },
+      "result_preview": "{\"case_id\": \"CASE-C51CD6CD07\", \"timestamp\": \"2026-05-22T09:35:47.151027\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "send_notification",
+      "args": {
+        "case_id": "CASE-C51CD6CD07",
+        "applicant_id": "A1004",
+        "classification": "Approved",
+        "message": "Dear Sneha, congratulations! We are delighted to inform you that your home loan application (Case ID: CASE-C51CD6CD07) for \u20b945,00,000 has been approved. Your outstanding credit profile, exemplary repayment history, and strong income stability were key factors in this decision. Our team will be in touch shortly with the next steps for loan disbursal. Thank you for choosing us, and we look forward to supporting your financial goals!"
+      },
+      "result_preview": "{\"notification_sent\": true, \"channel\": \"email+sms\", \"timestamp\": \"2026-05-22T09:35:55.246542\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "record_action",
+      "args": {
+        "case_id": "CASE-C51CD6CD07",
+        "action": "Disburse Loan",
+        "details": {
+          "applicant_id": "A1004",
+          "applicant_name": "Sneha Iyer",
+          "loan_amount": 4500000.0,
+          "loan_tenure_months": 120,
+          "risk_score": 42.36,
+          "confidence_level": 0.88,
+          "classification": "Approved",
+          "top_factors": [
+            "High loan-amount risk (\u20b945,00,000 exceeds \u20b925,00,001 threshold)",
+            "Low credit score risk (score: 820, zero defaults, 14-year credit history)",
+            "Medium DTI risk (33.06% \u2014 above 30% threshold but below 45%)",
+            "Low employment risk (salaried, 12-year tenure, 12/12 monthly salary credits)",
+            "Near-maximum income stability score (0.97)",
+            "Application fully complete \u2014 KYC verified, no missing documents"
+          ]
+        }
+      },
+      "result_preview": "{\"recorded\": true, \"timestamp\": \"2026-05-22T09:35:55.255813\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:36:00.645650",
+      "case_id": "CASE-C51CD6CD07"
+    }
+  ]
+}

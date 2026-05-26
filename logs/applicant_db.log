@@ -1,0 +1,119 @@
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 3.3.1                                 │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      ApplicantDB, 3.3.1                          │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[05/22/26 14:39:00] INFO     Starting MCP server 'ApplicantDB'  transport.py:301
+                             with transport 'streamable-http'                   
+                             on http://127.0.0.1:9001/mcp                       
+INFO:     Started server process [4384]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35248 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35262 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:35278 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35292 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35306 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35308 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60418 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42770 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42774 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:42782 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42786 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42794 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42810 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43954 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33788 - "GET /mcp HTTP/1.1" 406 Not Acceptable
+INFO:     127.0.0.1:33790 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:44440 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44456 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:44464 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44474 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44486 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44494 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51784 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37204 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37208 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:37218 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37226 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37234 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37244 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46160 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46444 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46460 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:46462 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46470 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47794 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47796 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47800 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34956 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34968 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:34974 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34990 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34998 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35002 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47554 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59012 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38726 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38736 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38738 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38750 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38760 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38772 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50602 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45884 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45900 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45914 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45926 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45938 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46764 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46766 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:46774 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46776 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46786 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46792 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46804 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49654 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54408 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54416 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54432 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54444 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58690 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58694 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58706 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39670 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39682 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:39698 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39700 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39716 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39732 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46578 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37856 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37858 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:37874 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37880 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37884 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37892 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53734 - "DELETE /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38750 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38764 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:38766 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38770 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43984 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43990 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56962 - "DELETE /mcp HTTP/1.1" 200 OK

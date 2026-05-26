@@ -1,0 +1,288 @@
+{
+  "application": {
+    "applicant_id": "A1010",
+    "age": 25,
+    "income": 900000.0,
+    "employment_type": "Salaried",
+    "credit_score": 890,
+    "loan_amount": 520000.0,
+    "loan_tenure_months": 60,
+    "existing_liabilities": 15000.0,
+    "location": "Hyderabad",
+    "application_timestamp": "2026-05-22T09:56:11.125099Z"
+  },
+  "profile": {
+    "income_stability_score": 0.0,
+    "employment_risk": "High",
+    "credit_history_summary": "Unable to retrieve credit history \u2014 applicant ID A1010 not found in ApplicantDB.",
+    "application_completeness_flags": [
+      "Applicant ID A1010 does not exist in ApplicantDB (applicant_not_found)",
+      "Entire KYC record is missing",
+      "Employment and salary details unavailable",
+      "Banking / credit history unavailable",
+      "All required documents missing \u2014 record cannot be verified"
+    ],
+    "notes": "A1010 is not a recognised applicant in ApplicantDB (known IDs: A1001\u2013A1005). No KYC, employment, salary-consistency, or banking data could be retrieved. All risk scores are set to worst-case defaults. Application must be held pending successful identity registration and document submission before any credit decision can proceed."
+  },
+  "risk": {
+    "debt_to_income_ratio": 0.3156,
+    "credit_score_risk_level": "Low",
+    "loan_amount_risk": "Medium",
+    "anomaly_detected": true,
+    "anomaly_details": "KYC record entirely missing (regulatory rules mandate KYC); applicant ID A1010 not found in ApplicantDB; all identity, employment, salary, and banking documents absent; income_stability_score = 0.0; employment_risk = High \u2014 application cannot be verified",
+    "reasoning": "The credit score of 890 falls in the Low-risk band (750\u2013900, 'Excellent credit history'), and the DTI of 0.3156 is classified Medium risk, meaning debt obligations consume ~31.6% of monthly income \u2014 manageable in isolation. The loan amount of \u20b9520,000 sits in the Medium-risk band (\u20b9500,001\u2013\u20b92,500,000). However, the heuristic anomaly engine, while returning no flag on the raw application fields, must be escalated because the Applicant Profile agent confirmed that A1010 does not exist in ApplicantDB: KYC is entirely absent, which directly violates the regulatory rule 'kyc_required: true'; additionally, employment risk is rated High with an income stability score of 0.0, and zero documents could be verified \u2014 rendering the otherwise favourable credit score and DTI unreliable. The application must be placed on hold pending successful identity registration, KYC completion, and full document submission before any credit decision can proceed."
+  },
+  "decision": {
+    "classification": "Requires Manual Review",
+    "risk_score": 82.0,
+    "confidence_level": 0.95,
+    "key_decision_factors": [
+      "Applicant ID A1010 does not exist in ApplicantDB \u2014 identity unverifiable",
+      "Entire KYC record is missing \u2014 regulatory hard gate triggered",
+      "All required documents absent (employment, salary, banking, identity)",
+      "income_stability_score = 0.0 \u2014 no income consistency could be established",
+      "employment_risk rated High \u2014 salary and employer details unavailable",
+      "Application completeness score = 0.0 \u2014 5 critical data gaps identified"
+    ],
+    "explanation": "Your application has been placed under mandatory manual review because Applicant ID A1010 could not be located in our system, meaning no identity, KYC, employment, or banking records could be verified. The absence of KYC documentation alone triggers a regulatory hard gate that prevents any automated approval, and the application completeness score is 0.0 out of 1.0 due to five critical missing data items. While the declared credit score of 890 sits in the low-risk band and the debt-to-income ratio of ~31.6% is manageable, these figures cannot be relied upon without underlying document verification, resulting in an overall risk score of 82 out of 100. To move this application forward, you will need to complete identity registration in our system, submit full KYC documentation, and provide verified employment, salary, and banking records."
+  },
+  "compliance": {
+    "action_taken": "Route to Underwriter",
+    "notification_sent": true,
+    "case_id": "CASE-202268FCB2",
+    "timestamp": "2026-05-22T09:57:09.188166",
+    "summary": "Applicant A1010 submitted a \u20b95,20,000 loan application, but could not be located in ApplicantDB, causing a complete failure of KYC, identity, employment, and banking verification \u2014 triggering a regulatory hard gate and an overall risk score of 82/100 with 0.0 application completeness. The application has been classified as 'Requires Manual Review' and routed to a senior underwriter, pending successful identity registration, KYC completion, and full document submission by the applicant."
+  },
+  "audit_trail": [
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:56:11.133613"
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "get_applicant_record",
+      "args": {
+        "applicant_id": "A1010"
+      },
+      "result_preview": "{\"found\": false, \"applicant_id\": \"A1010\"}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "check_document_completeness",
+      "args": {
+        "applicant_id": "A1010"
+      },
+      "result_preview": "{\"complete\": false, \"missing\": [\"entire_record\"], \"reason\": \"applicant_not_found\"}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "list_known_applicants",
+      "args": {},
+      "result_preview": "[\"A1001\", \"A1002\", \"A1003\", \"A1004\", \"A1005\"]",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:56:26.318643",
+      "employment_risk": "High"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:56:26.319513"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_credit_score_band",
+      "args": {
+        "credit_score": 890
+      },
+      "result_preview": "{\"min\": 750, \"max\": 900, \"risk_level\": \"Low\", \"description\": \"Excellent credit history\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_loan_amount_band",
+      "args": {
+        "loan_amount": 520000
+      },
+      "result_preview": "{\"min\": 500001, \"max\": 2500000, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "detect_anomalies",
+      "args": {
+        "application": {
+          "applicant_id": "A1010",
+          "age": 25,
+          "income": 900000.0,
+          "employment_type": "Salaried",
+          "credit_score": 890,
+          "loan_amount": 520000.0,
+          "loan_tenure_months": 60,
+          "existing_liabilities": 15000.0,
+          "location": "Hyderabad"
+        }
+      },
+      "result_preview": "{\"anomaly_detected\": false, \"flags\": []}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_regulatory_rules",
+      "args": {},
+      "result_preview": "{\"min_age\": 21, \"max_age\": 65, \"max_loan_to_income_multiple\": 60, \"restricted_locations\": [\"Sanctioned-Region-X\"], \"kyc_required\": true}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "evaluate_dti",
+      "args": {
+        "monthly_income": 75000,
+        "existing_liabilities": 15000,
+        "new_emi": 8666.67
+      },
+      "result_preview": "{\"dti\": 0.3156, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:56:46.624081",
+      "dti": 0.3156,
+      "anomaly": true
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:56:46.624839"
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "compute_risk_score",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "Medium",
+        "dti_risk": "Medium",
+        "employment_risk": "High",
+        "income_stability_score": 0.0,
+        "anomaly_detected": true,
+        "completeness_score": 0.0
+      },
+      "result_preview": "{\"risk_score\": 82.0}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "extract_key_factors",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "Medium",
+        "dti_risk": "Medium",
+        "employment_risk": "High",
+        "anomaly_flags": [
+          "KYC record entirely missing \u2014 regulatory mandate violated",
+          "Applicant ID A1010 not found in ApplicantDB",
+          "All identity, employment, salary, and banking documents absent",
+          "income_stability_score = 0.0",
+          "employment_risk = High \u2014 application cannot be verified"
+        ],
+        "completeness_flags": [
+          "Applicant ID A1010 does not exist in ApplicantDB (applicant_not_found)",
+          "Entire KYC record is missing",
+          "Employment and salary details unavailable",
+          "Banking / credit history unavailable",
+          "All required documents missing \u2014 record cannot be verified"
+        ]
+      },
+      "result_preview": "{\"key_decision_factors\": [\"High employment risk\", \"5 anomaly flag(s)\", \"5 application completeness gap(s)\"]}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "classify_decision",
+      "args": {
+        "risk_score": 82.0,
+        "anomaly_detected": true,
+        "kyc_verified": false
+      },
+      "result_preview": "{\"classification\": \"Requires Manual Review\", \"confidence_level\": 0.95, \"reason\": \"KYC not verified \\u2014 manual review mandated\"}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:57:06.153878",
+      "classification": "Requires Manual Review",
+      "risk_score": 82.0
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:57:06.154648"
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "open_case",
+      "args": {
+        "applicant_id": "A1010",
+        "classification": "Requires Manual Review"
+      },
+      "result_preview": "{\"case_id\": \"CASE-202268FCB2\", \"timestamp\": \"2026-05-22T09:57:09.188166\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "send_notification",
+      "args": {
+        "case_id": "CASE-202268FCB2",
+        "applicant_id": "A1010",
+        "classification": "Requires Manual Review",
+        "message": "Dear Applicant A1010, thank you for submitting your loan application for \u20b95,20,000. After a thorough preliminary review, we regret to inform you that your application has been placed under mandatory manual review and cannot be processed automatically at this time. Our system was unable to locate your Applicant ID (A1010) in our database, which means your identity, KYC, employment, and banking records could not be verified \u2014 a regulatory requirement we are obligated to fulfil before any credit decision can be made. To move your application forward, please take the following steps as soon as possible: (1) Complete identity registration with our onboarding team, (2) Submit full KYC documentation, and (3) Provide verified employment, salary, and banking records. Once these documents are received and verified, your application will be reviewed by one of our senior underwriters promptly. We apologise for any inconvenience and appreciate your patience. Please contact us if you need assistance with the documentation process."
+      },
+      "result_preview": "{\"notification_sent\": true, \"channel\": \"email+sms\", \"timestamp\": \"2026-05-22T09:57:19.280595\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "record_action",
+      "args": {
+        "case_id": "CASE-202268FCB2",
+        "action": "Route to Underwriter",
+        "details": {
+          "applicant_id": "A1010",
+          "loan_amount": 520000.0,
+          "risk_score": 82.0,
+          "confidence_level": 0.95,
+          "classification": "Requires Manual Review",
+          "top_factors": [
+            "Applicant ID A1010 does not exist in ApplicantDB \u2014 identity unverifiable",
+            "Entire KYC record is missing \u2014 regulatory hard gate triggered",
+            "All required documents absent (employment, salary, banking, identity)",
+            "income_stability_score = 0.0 \u2014 no income consistency could be established",
+            "employment_risk rated High \u2014 salary and employer details unavailable",
+            "Application completeness score = 0.0 \u2014 5 critical data gaps identified"
+          ],
+          "credit_score": 890,
+          "debt_to_income_ratio": 0.3156,
+          "loan_tenure_months": 60,
+          "anomaly_detected": true,
+          "anomaly_details": "KYC record entirely missing (regulatory rules mandate KYC); applicant ID A1010 not found in ApplicantDB; all identity, employment, salary, and banking documents absent; income_stability_score = 0.0; employment_risk = High \u2014 application cannot be verified"
+        }
+      },
+      "result_preview": "{\"recorded\": true, \"timestamp\": \"2026-05-22T09:57:19.290528\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:57:24.068189",
+      "case_id": "CASE-202268FCB2"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "credit_score_bands": [
+    {"min": 750, "max": 900, "risk_level": "Low",    "description": "Excellent credit history"},
+    {"min": 650, "max": 749, "risk_level": "Medium", "description": "Acceptable credit history"},
+    {"min": 300, "max": 649, "risk_level": "High",   "description": "Poor or limited credit history"}
+  ],
+  "dti_thresholds": {
+    "low_max": 0.30,
+    "medium_max": 0.45,
+    "high_min": 0.45,
+    "note": "DTI = (existing_liabilities + new EMI) / monthly_income"
+  },
+  "loan_amount_bands": [
+    {"min": 0,        "max": 500000,   "risk_level": "Low"},
+    {"min": 500001,   "max": 2500000,  "risk_level": "Medium"},
+    {"min": 2500001,  "max": 100000000,"risk_level": "High"}
+  ],
+  "regulatory": {
+    "min_age": 21,
+    "max_age": 65,
+    "max_loan_to_income_multiple": 60,
+    "restricted_locations": ["Sanctioned-Region-X"],
+    "kyc_required": true
+  },
+  "anomaly_rules": [
+    "loan_amount > 10x annual_income",
+    "applicant under 21 or over 65",
+    "missing KYC verification",
+    "prior_defaults > 1",
+    "DTI > 0.60"
+  ]
+}

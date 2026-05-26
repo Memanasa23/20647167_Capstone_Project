@@ -1,0 +1,286 @@
+{
+  "application": {
+    "applicant_id": "A1011",
+    "age": 36,
+    "income": 1100000.0,
+    "employment_type": "Salaried",
+    "credit_score": 850,
+    "loan_amount": 5500000.0,
+    "loan_tenure_months": 60,
+    "existing_liabilities": 20000.0,
+    "location": "Bengaluru",
+    "application_timestamp": "2026-05-22T10:30:35.461907Z"
+  },
+  "profile": {
+    "income_stability_score": 0.0,
+    "employment_risk": "High",
+    "credit_history_summary": "Unable to assess \u2014 applicant record not found in ApplicantDB. No employment, salary, or banking history is available.",
+    "application_completeness_flags": [
+      "Applicant ID A1011 does not exist in ApplicantDB",
+      "No KYC record found",
+      "No employment / salary data available",
+      "No banking / credit history available",
+      "Document completeness check returned 'entire_record' as missing due to applicant_not_found",
+      "A1011 is not in the list of known applicants (known: A1001\u2013A1005)"
+    ],
+    "notes": "Critical blocker: A1011 is completely absent from ApplicantDB. All three data sources (applicant record, document check, known-applicant list) confirm the applicant does not exist. No scoring can be performed on KYC, employment tenure, salary consistency, or banking relationship length. The loan application must be placed on hold until the applicant is registered and all required documents are submitted. The application-supplied fields (income \u20b911,00,000, credit score 850, salaried employment in Bengaluru) cannot be relied upon without third-party verification against an authoritative record."
+  },
+  "risk": {
+    "debt_to_income_ratio": 1.2182,
+    "credit_score_risk_level": "Low",
+    "loan_amount_risk": "High",
+    "anomaly_detected": true,
+    "anomaly_details": "Applicant A1011 does not exist in ApplicantDB; No KYC record found; No employment/salary data available; No banking/credit history available; All application-supplied fields (income, credit score, employment) are unverified and cannot be relied upon; Income stability score = 0.0; Employment risk = High",
+    "reasoning": "The credit score of 850 falls in the Low-risk band (750\u2013900, 'Excellent credit history'), but this figure is self-reported and entirely unverifiable since applicant A1011 has no record in ApplicantDB and no KYC or banking history exists. The loan amount of \u20b955,00,000 sits firmly in the High-risk band (>\u20b925,00,001), and the DTI evaluation returns a ratio of 1.2182 \u2014 classified as High risk \u2014 meaning projected debt obligations would exceed the reported monthly income by more than 20%, making repayment capacity critically strained even if the stated income were genuine. While the heuristic anomaly engine returned no rule-based flags on the raw application fields, the prior agent's profiling raises a critical identity and verification anomaly: the applicant is completely absent from all authoritative data sources (ApplicantDB, KYC registry, employment records), rendering every application-supplied value suspect and the application itself a potential fraud or ghost-applicant scenario. The combination of a dangerously high DTI (1.22), a High loan-amount risk band, zero identity verification, and unverifiable income/credit inputs warrants an immediate hold on this application pending full KYC registration and third-party verification."
+  },
+  "decision": {
+    "classification": "Requires Manual Review",
+    "risk_score": 100.0,
+    "confidence_level": 0.95,
+    "key_decision_factors": [
+      "Applicant A1011 does not exist in ApplicantDB \u2014 identity completely unverifiable",
+      "KYC verification failed \u2014 no KYC record found",
+      "Critically high debt-to-income ratio of 1.22 (threshold: 0.45)",
+      "High loan amount risk (\u20b955,00,000 exceeds \u20b925,00,001 threshold)",
+      "High employment risk with income stability score of 0.0",
+      "6 application completeness gaps including missing employment, banking, and credit history"
+    ],
+    "explanation": "Your application (ID: A1011) has been flagged for mandatory manual review because our systems were unable to locate any record of you in our applicant database, KYC registry, or employment records \u2014 meaning none of the application-supplied details, including the stated income of \u20b911,00,000, credit score of 850, and salaried employment, can be independently verified at this time. The application received a maximum risk score of 100 out of 100, driven by a critically high debt-to-income ratio of 1.22 (more than double our 0.45 High-risk threshold), a High-risk loan amount of \u20b955,00,000, and a zero income stability score due to the complete absence of verifiable financial history. Additionally, 7 anomaly flags and 6 completeness gaps were detected, including missing KYC, employment, salary, and banking records, which together constitute a potential ghost-applicant or fraud scenario that cannot be cleared automatically. To proceed, you will need to register your identity in our system, complete full KYC documentation, and provide independently verifiable proof of income, employment, and credit history before this application can be assessed further."
+  },
+  "compliance": {
+    "action_taken": "Route to Underwriter",
+    "notification_sent": true,
+    "case_id": "CASE-CAB689CB0D",
+    "timestamp": "2026-05-22T10:31:35.635457",
+    "summary": "Applicant A1011 submitted a \u20b955,00,000 loan application that received a maximum risk score of 100/100 due to a completely unverifiable identity (absent from ApplicantDB, KYC registry, and all employment/banking records), a critically high debt-to-income ratio of 1.22, and 6 application completeness gaps flagged as a potential ghost-applicant or fraud scenario. The application has been classified as 'Requires Manual Review' with 95% confidence and routed to an underwriter, with the applicant notified via email and SMS to complete identity registration, KYC documentation, and provide verifiable financial records before further assessment can proceed."
+  },
+  "audit_trail": [
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T10:30:35.468136"
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "get_applicant_record",
+      "args": {
+        "applicant_id": "A1011"
+      },
+      "result_preview": "{\"found\": false, \"applicant_id\": \"A1011\"}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "check_document_completeness",
+      "args": {
+        "applicant_id": "A1011"
+      },
+      "result_preview": "{\"complete\": false, \"missing\": [\"entire_record\"], \"reason\": \"applicant_not_found\"}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "list_known_applicants",
+      "args": {},
+      "result_preview": "[\"A1001\", \"A1002\", \"A1003\", \"A1004\", \"A1005\"]",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T10:30:51.750809",
+      "employment_risk": "High"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T10:30:51.751575"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_credit_score_band",
+      "args": {
+        "credit_score": 850
+      },
+      "result_preview": "{\"min\": 750, \"max\": 900, \"risk_level\": \"Low\", \"description\": \"Excellent credit history\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_loan_amount_band",
+      "args": {
+        "loan_amount": 5500000.0
+      },
+      "result_preview": "{\"min\": 2500001, \"max\": 100000000, \"risk_level\": \"High\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "detect_anomalies",
+      "args": {
+        "application": {
+          "applicant_id": "A1011",
+          "age": 36,
+          "income": 1100000.0,
+          "employment_type": "Salaried",
+          "credit_score": 850,
+          "loan_amount": 5500000.0,
+          "loan_tenure_months": 60,
+          "existing_liabilities": 20000.0,
+          "location": "Bengaluru",
+          "application_timestamp": "2026-05-22T10:30:35.461907Z"
+        }
+      },
+      "result_preview": "{\"anomaly_detected\": false, \"flags\": []}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "evaluate_dti",
+      "args": {
+        "monthly_income": 91666.67,
+        "existing_liabilities": 20000.0,
+        "new_emi": 91666.67
+      },
+      "result_preview": "{\"dti\": 1.2182, \"risk_level\": \"High\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T10:31:10.641209",
+      "dti": 1.2182,
+      "anomaly": true
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T10:31:10.642666"
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "compute_risk_score",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "High",
+        "dti_risk": "High",
+        "employment_risk": "High",
+        "income_stability_score": 0.0,
+        "anomaly_detected": true,
+        "completeness_score": 0.0
+      },
+      "result_preview": "{\"risk_score\": 100.0}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "extract_key_factors",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "High",
+        "dti_risk": "High",
+        "employment_risk": "High",
+        "anomaly_flags": [
+          "Applicant A1011 does not exist in ApplicantDB",
+          "No KYC record found",
+          "No employment/salary data available",
+          "No banking/credit history available",
+          "All application-supplied fields (income, credit score, employment) are unverified and cannot be relied upon",
+          "Income stability score = 0.0",
+          "Employment risk = High"
+        ],
+        "completeness_flags": [
+          "Applicant ID A1011 does not exist in ApplicantDB",
+          "No KYC record found",
+          "No employment / salary data available",
+          "No banking / credit history available",
+          "Document completeness check returned 'entire_record' as missing due to applicant_not_found",
+          "A1011 is not in the list of known applicants (known: A1001\u2013A1005)"
+        ]
+      },
+      "result_preview": "{\"key_decision_factors\": [\"High loan-amount risk\", \"High debt-to-income ratio\", \"High employment risk\", \"7 anomaly flag(s)\", \"6 application completeness gap(s)\"]}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "classify_decision",
+      "args": {
+        "risk_score": 100.0,
+        "anomaly_detected": true,
+        "kyc_verified": false
+      },
+      "result_preview": "{\"classification\": \"Requires Manual Review\", \"confidence_level\": 0.95, \"reason\": \"KYC not verified \\u2014 manual review mandated\"}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T10:31:32.454055",
+      "classification": "Requires Manual Review",
+      "risk_score": 100.0
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T10:31:32.454810"
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "open_case",
+      "args": {
+        "applicant_id": "A1011",
+        "classification": "Requires Manual Review"
+      },
+      "result_preview": "{\"case_id\": \"CASE-CAB689CB0D\", \"timestamp\": \"2026-05-22T10:31:35.635457\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "send_notification",
+      "args": {
+        "case_id": "CASE-CAB689CB0D",
+        "applicant_id": "A1011",
+        "classification": "Requires Manual Review",
+        "message": "Dear Applicant (ID: A1011), thank you for submitting your loan application for \u20b955,00,000. After a thorough preliminary assessment, your application has been referred for mandatory manual review by our underwriting team. Our systems were unable to locate your identity, KYC records, or financial history in our databases, which means the details provided \u2014 including your stated income, credit score, and employment \u2014 could not be independently verified at this time. A risk score of 100/100 was assigned, driven by a critically high debt-to-income ratio of 1.22, a high-risk loan amount, and 6 completeness gaps (missing KYC, employment, salary, and banking records). To move your application forward, please: (1) register your identity in our applicant database, (2) complete full KYC documentation, and (3) provide verifiable proof of income, employment, and credit history. Our underwriting team will reach out to you shortly with further instructions. We appreciate your patience and look forward to assisting you. \u2014 Loan Compliance Team"
+      },
+      "result_preview": "{\"notification_sent\": true, \"channel\": \"email+sms\", \"timestamp\": \"2026-05-22T10:31:46.580858\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "record_action",
+      "args": {
+        "case_id": "CASE-CAB689CB0D",
+        "action": "Route to Underwriter",
+        "details": {
+          "applicant_id": "A1011",
+          "loan_amount": 5500000.0,
+          "risk_score": 100.0,
+          "confidence_level": 0.95,
+          "classification": "Requires Manual Review",
+          "top_factors": [
+            "Applicant A1011 does not exist in ApplicantDB \u2014 identity completely unverifiable",
+            "KYC verification failed \u2014 no KYC record found",
+            "Critically high debt-to-income ratio of 1.22 (threshold: 0.45)",
+            "High loan amount risk (\u20b955,00,000 exceeds \u20b925,00,001 threshold)",
+            "High employment risk with income stability score of 0.0",
+            "6 application completeness gaps including missing employment, banking, and credit history"
+          ],
+          "anomaly_detected": true,
+          "debt_to_income_ratio": 1.2182,
+          "loan_tenure_months": 60,
+          "application_timestamp": "2026-05-22T10:30:35.461907Z",
+          "notes": "Potential ghost-applicant or fraud scenario. Application must be placed on hold until full KYC registration and third-party verification of income, employment, and credit history are completed."
+        }
+      },
+      "result_preview": "{\"recorded\": true, \"timestamp\": \"2026-05-22T10:31:46.590135\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T10:31:51.660793",
+      "case_id": "CASE-CAB689CB0D"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "application": {
+    "applicant_id": "A1001",
+    "age": 34,
+    "income": 1140000.0,
+    "employment_type": "Salaried",
+    "credit_score": 765,
+    "loan_amount": 1200000.0,
+    "loan_tenure_months": 60,
+    "existing_liabilities": 12000.0,
+    "location": "Bengaluru",
+    "application_timestamp": "2026-05-22T09:09:47.374891Z"
+  },
+  "profile": {
+    "income_stability_score": 0.93,
+    "employment_risk": "Low",
+    "credit_history_summary": "Strong credit profile: credit score 765, 8 years of credit history, 0 prior defaults, and 2 previously closed loans in good standing.",
+    "application_completeness_flags": [],
+    "notes": "Aarav Mehta is a highly stable applicant. KYC is verified, salary credits are consistent across all 12 of the last 12 months, employment tenure is 7 years, and the bank relationship spans 60 months. Existing liabilities of \u20b912,000/month are modest relative to a monthly income of \u20b995,000 (~12.6% obligation ratio). No concerns identified."
+  },
+  "risk": {
+    "debt_to_income_ratio": 0.3368,
+    "credit_score_risk_level": "Low",
+    "loan_amount_risk": "Medium",
+    "anomaly_detected": false,
+    "anomaly_details": "",
+    "reasoning": "The applicant's credit score of 765 falls in the 750\u2013900 band, rated 'Low' risk, reflecting an excellent credit history with zero defaults and two cleanly closed loans. The requested loan amount of \u20b912,00,000 sits in the \u20b95,00,001\u2013\u20b925,00,000 band, classified as 'Medium' risk \u2014 elevated but well within a manageable range given the applicant's income stability score of 0.93 and 7-year salaried tenure. The DTI ratio of 33.68% (existing liabilities of \u20b912,000 plus new EMI of \u20b920,000 against monthly income of \u20b995,000) is rated 'Medium', indicating that total debt obligations consume roughly one-third of income \u2014 acceptable but worth monitoring. No anomaly flags were raised by the heuristic engine, corroborating the prior agent's assessment that this is a clean, low-concern application overall."
+  },
+  "decision": {
+    "classification": "Approved",
+    "risk_score": 30.84,
+    "confidence_level": 0.88,
+    "key_decision_factors": [
+      "Low credit score risk \u2014 excellent score of 765 with zero prior defaults",
+      "Strong credit history \u2014 8 years, 2 cleanly closed loans",
+      "Low employment risk \u2014 salaried with 7-year tenure",
+      "High income stability score of 0.93 across 12 consistent salary credits",
+      "Medium DTI of 33.68% \u2014 manageable but monitored",
+      "No anomalies detected and application fully complete with KYC verified"
+    ],
+    "explanation": "Congratulations \u2014 your loan application for \u20b912,00,000 has been approved. Your credit score of 765, zero defaults, and 8-year credit history place you in the lowest credit risk band, and your income stability score of 0.93 reflects 12 consecutive months of consistent salary credits. Your debt-to-income ratio of 33.68% \u2014 combining your existing \u20b912,000 monthly liability with the projected new EMI \u2014 is rated Medium and sits comfortably within acceptable thresholds. No anomalies were flagged by our risk engine, your KYC is fully verified, and your application was complete with no missing information. These strong fundamentals resulted in a low overall risk score of 30.84 out of 100, giving us high confidence in approving your request."
+  },
+  "compliance": {
+    "action_taken": "Disburse Loan",
+    "notification_sent": true,
+    "case_id": "CASE-6FD5D5C7A6",
+    "timestamp": "2026-05-22T09:10:34.853364",
+    "summary": "Applicant Aarav Mehta (A1001) was approved for a \u20b912,00,000 loan over 60 months, achieving a low risk score of 30.84/100 with 88% model confidence, underpinned by a credit score of 765, zero defaults, high income stability (0.93), and no anomalies detected. An approval notification was dispatched via email and SMS, and the loan disbursement action has been recorded in the audit trail. The case is fully logged under CASE-6FD5D5C7A6 for downstream processing."
+  },
+  "audit_trail": [
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:09:47.394975"
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "get_applicant_record",
+      "args": {
+        "applicant_id": "A1001"
+      },
+      "result_preview": "{\"found\": true, \"applicant_id\": \"A1001\", \"full_name\": \"Aarav Mehta\", \"kyc_verified\": true, \"years_of_employment\": 7, \"monthly_income\": 95000, \"salary_credits_last_12m\": 12, \"salary_consistency\": \"Regular\", \"bank_relationship_months\": 60, \"prior_defaults\": 0, \"previous_loans_closed\": 2, \"credit_history_years\": 8, \"missing_documents\": []}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "check_document_completeness",
+      "args": {
+        "applicant_id": "A1001"
+      },
+      "result_preview": "{\"complete\": true, \"missing\": []}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:10:00.500128",
+      "employment_risk": "Low"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:10:00.501705"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_credit_score_band",
+      "args": {
+        "credit_score": 765
+      },
+      "result_preview": "{\"min\": 750, \"max\": 900, \"risk_level\": \"Low\", \"description\": \"Excellent credit history\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_loan_amount_band",
+      "args": {
+        "loan_amount": 1200000
+      },
+      "result_preview": "{\"min\": 500001, \"max\": 2500000, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "evaluate_dti",
+      "args": {
+        "monthly_income": 95000,
+        "existing_liabilities": 12000,
+        "new_emi": 20000
+      },
+      "result_preview": "{\"dti\": 0.3368, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "detect_anomalies",
+      "args": {
+        "application": {
+          "applicant_id": "A1001",
+          "age": 34,
+          "income": 1140000.0,
+          "employment_type": "Salaried",
+          "credit_score": 765,
+          "loan_amount": 1200000.0,
+          "loan_tenure_months": 60,
+          "existing_liabilities": 12000.0,
+          "location": "Bengaluru",
+          "application_timestamp": "2026-05-22T09:09:47.374891Z"
+        }
+      },
+      "result_preview": "{\"anomaly_detected\": false, \"flags\": []}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:10:13.392676",
+      "dti": 0.3368,
+      "anomaly": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:10:13.393565"
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "compute_risk_score",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "Medium",
+        "dti_risk": "Medium",
+        "employment_risk": "Low",
+        "income_stability_score": 0.93,
+        "anomaly_detected": false,
+        "completeness_score": 1.0
+      },
+      "result_preview": "{\"risk_score\": 30.84}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "extract_key_factors",
+      "args": {
+        "credit_score_risk": "Low",
+        "loan_amount_risk": "Medium",
+        "dti_risk": "Medium",
+        "employment_risk": "Low",
+        "anomaly_flags": [],
+        "completeness_flags": []
+      },
+      "result_preview": "{\"key_decision_factors\": [\"All key risk indicators within acceptable thresholds\"]}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "classify_decision",
+      "args": {
+        "risk_score": 30.84,
+        "anomaly_detected": false,
+        "kyc_verified": true
+      },
+      "result_preview": "{\"classification\": \"Approved\", \"confidence_level\": 0.88, \"reason\": \"risk_score < 55, no anomalies\"}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:10:31.634964",
+      "classification": "Approved",
+      "risk_score": 30.84
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "started",
+      "timestamp": "2026-05-22T09:10:31.635764"
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "open_case",
+      "args": {
+        "applicant_id": "A1001",
+        "classification": "Approved"
+      },
+      "result_preview": "{\"case_id\": \"CASE-6FD5D5C7A6\", \"timestamp\": \"2026-05-22T09:10:34.853364\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "send_notification",
+      "args": {
+        "case_id": "CASE-6FD5D5C7A6",
+        "applicant_id": "A1001",
+        "classification": "Approved",
+        "message": "Dear Aarav Mehta, congratulations! We are delighted to inform you that your loan application (Case ID: CASE-6FD5D5C7A6) for \u20b912,00,000 has been approved. Your excellent credit profile, strong income stability, and clean repayment history gave us high confidence in this decision. Our team will be in touch shortly with the disbursement details and next steps. Thank you for banking with us!"
+      },
+      "result_preview": "{\"notification_sent\": true, \"channel\": \"email+sms\", \"timestamp\": \"2026-05-22T09:10:42.484267\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "record_action",
+      "args": {
+        "case_id": "CASE-6FD5D5C7A6",
+        "action": "Disburse Loan",
+        "details": {
+          "applicant_id": "A1001",
+          "loan_amount": 1200000.0,
+          "loan_tenure_months": 60,
+          "risk_score": 30.84,
+          "confidence_level": 0.88,
+          "classification": "Approved",
+          "top_factors": [
+            "Low credit score risk \u2014 excellent score of 765 with zero prior defaults",
+            "Strong credit history \u2014 8 years, 2 cleanly closed loans",
+            "Low employment risk \u2014 salaried with 7-year tenure",
+            "High income stability score of 0.93 across 12 consistent salary credits",
+            "Medium DTI of 33.68% \u2014 manageable but monitored",
+            "No anomalies detected and application fully complete with KYC verified"
+          ]
+        }
+      },
+      "result_preview": "{\"recorded\": true, \"timestamp\": \"2026-05-22T09:10:42.495358\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "completed",
+      "timestamp": "2026-05-22T09:10:47.891196",
+      "case_id": "CASE-6FD5D5C7A6"
+    }
+  ]
+}

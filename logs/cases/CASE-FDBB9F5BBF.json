@@ -1,0 +1,263 @@
+{
+  "application": {
+    "applicant_id": "A1002",
+    "age": 27,
+    "income": 300000.0,
+    "employment_type": "Salaried",
+    "credit_score": 550,
+    "loan_amount": 5500000.0,
+    "loan_tenure_months": 60,
+    "existing_liabilities": 10000.0,
+    "location": "Bengaluru",
+    "application_timestamp": "2026-05-25T12:00:59.786586Z"
+  },
+  "profile": {
+    "income_stability_score": 0.28,
+    "employment_risk": "High",
+    "credit_history_summary": "Credit history of only 2 years, credit score of 550 (subprime), 1 prior default recorded, and 0 previously closed loans. Thin and risky credit profile.",
+    "application_completeness_flags": [
+      "Missing document: Form 16",
+      "Salary credits in last 12 months: only 9 out of 12 (irregular disbursements)",
+      "Salary consistency flagged as Irregular"
+    ],
+    "notes": "Priya Sharma presents a high-risk profile. Despite KYC being verified, multiple red flags exist: employment tenure of exactly 1 year (borderline), irregular salary credits (9/12 months), inconsistent salary pattern, a prior default, zero closed loans, a short bank relationship of 14 months, and a subprime credit score of 550. The declared application income (\u20b93,00,000/month) significantly exceeds the DB-recorded monthly income of \u20b938,000 \u2014 this discrepancy warrants immediate verification. The requested loan amount of \u20b955,00,000 over 60 months is highly disproportionate to the verified income level."
+  },
+  "risk": {
+    "debt_to_income_ratio": 0.3389,
+    "credit_score_risk_level": "High",
+    "loan_amount_risk": "High",
+    "anomaly_detected": true,
+    "anomaly_details": "Loan amount of \u20b955,00,000 exceeds 10\u00d7 the declared annual income of \u20b936,00,000",
+    "reasoning": "The credit score of 550 falls squarely in the 300\u2013649 band, classified as High risk due to poor/limited credit history \u2014 corroborated by a prior default, only 2 years of credit history, and zero closed loans. The loan amount of \u20b955,00,000 sits in the High-risk band (\u20b925,00,001\u2013\u20b910,00,00,000), and the anomaly detector flagged that this amount exceeds 10\u00d7 the applicant's declared annual income (\u20b936,00,000), making repayment capacity highly suspect \u2014 especially given the prior agent's finding that the verified DB income is only \u20b938,000/month versus the declared \u20b93,00,000/month. The DTI ratio of 0.3389 is classified Medium on declared income alone, but this figure is almost certainly severely understated given the income discrepancy; on verified income of \u20b938,000/month, the EMI of \u20b991,667 would make DTI catastrophically exceed safe thresholds. Taken together \u2014 High credit risk band, High loan-amount risk band, a critical income-vs-loan anomaly, irregular salary disbursements, and a prior default \u2014 this application presents an unacceptably high aggregate risk profile and warrants immediate rejection or deep manual escalation before any further processing."
+  },
+  "decision": {
+    "classification": "Rejected",
+    "risk_score": 100.0,
+    "confidence_level": 0.9,
+    "key_decision_factors": [
+      "High credit-score risk (credit score 550, subprime band, 1 prior default, only 2 years of credit history)",
+      "High loan-amount risk (\u20b955,00,000 requested \u2014 exceeds 10\u00d7 declared annual income of \u20b936,00,000)",
+      "Critical income anomaly (declared \u20b93,00,000/month vs DB-verified \u20b938,000/month \u2014 ~8\u00d7 discrepancy)",
+      "High employment risk (1-year tenure, irregular salary credits \u2014 only 9 of 12 months)",
+      "Very low income stability score (0.28 out of 1.0)",
+      "Incomplete application (3 flags: missing Form 16, irregular salary disbursements, salary consistency flagged)"
+    ],
+    "explanation": "We are unable to approve this application because it has received the maximum possible risk score of 100/100, driven by a convergence of critical risk factors. The requested loan of \u20b955,00,000 exceeds 10 times the declared annual income of \u20b936,00,000, and more alarmingly, our records show a verified monthly income of only \u20b938,000 \u2014 meaning the actual debt-to-income ratio on verified income would be catastrophically above any safe lending threshold. Compounding this, the applicant carries a subprime credit score of 550, a prior default, and only 2 years of credit history, alongside a high-risk employment profile marked by irregular salary credits in 9 of the last 12 months and a very low income stability score of 0.28. The application is also incomplete \u2014 Form 16 is missing and salary consistency has been flagged as irregular \u2014 making it impossible to independently verify the declared income figures at this stage."
+  },
+  "compliance": {
+    "action_taken": "Send Rejection Letter",
+    "notification_sent": true,
+    "case_id": "CASE-FDBB9F5BBF",
+    "timestamp": "2026-05-25T12:01:56.517935",
+    "summary": "Applicant A1002 (Priya Sharma) was rejected with a maximum risk score of 100/100 and 90% confidence, driven by a convergence of critical failures: a subprime credit score of 550 with a prior default, a catastrophic income anomaly (declared \u20b93,00,000/month vs. DB-verified \u20b938,000/month), a loan amount exceeding 10\u00d7 declared annual income, high employment instability, and an incomplete application. A rejection letter has been dispatched via email and SMS, and the decision has been fully recorded in the audit trail under case CASE-FDBB9F5BBF."
+  },
+  "audit_trail": [
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T12:00:59.792713"
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "get_applicant_record",
+      "args": {
+        "applicant_id": "A1002"
+      },
+      "result_preview": "{\"found\": true, \"applicant_id\": \"A1002\", \"full_name\": \"Priya Sharma\", \"kyc_verified\": true, \"years_of_employment\": 1, \"monthly_income\": 38000, \"salary_credits_last_12m\": 9, \"salary_consistency\": \"Irregular\", \"bank_relationship_months\": 14, \"prior_defaults\": 1, \"previous_loans_closed\": 0, \"credit_history_years\": 2, \"missing_documents\": [\"Form 16\"]}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "check_document_completeness",
+      "args": {
+        "applicant_id": "A1002"
+      },
+      "result_preview": "{\"complete\": false, \"missing\": [\"Form 16\"]}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T12:01:15.015971",
+      "employment_risk": "High"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T12:01:15.016663"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_credit_score_band",
+      "args": {
+        "credit_score": 550
+      },
+      "result_preview": "{\"min\": 300, \"max\": 649, \"risk_level\": \"High\", \"description\": \"Poor or limited credit history\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_loan_amount_band",
+      "args": {
+        "loan_amount": 5500000
+      },
+      "result_preview": "{\"min\": 2500001, \"max\": 100000000, \"risk_level\": \"High\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "evaluate_dti",
+      "args": {
+        "monthly_income": 300000,
+        "existing_liabilities": 10000,
+        "new_emi": 91666.67
+      },
+      "result_preview": "{\"dti\": 0.3389, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "detect_anomalies",
+      "args": {
+        "application": {
+          "applicant_id": "A1002",
+          "age": 27,
+          "income": 300000.0,
+          "employment_type": "Salaried",
+          "credit_score": 550,
+          "loan_amount": 5500000.0,
+          "loan_tenure_months": 60,
+          "existing_liabilities": 10000.0,
+          "location": "Bengaluru",
+          "application_timestamp": "2026-05-25T12:00:59.786586Z"
+        }
+      },
+      "result_preview": "{\"anomaly_detected\": true, \"flags\": [\"loan_amount exceeds 10x annual income\"]}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T12:01:30.056713",
+      "dti": 0.3389,
+      "anomaly": true
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T12:01:30.057441"
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "compute_risk_score",
+      "args": {
+        "credit_score_risk": "High",
+        "loan_amount_risk": "High",
+        "dti_risk": "Medium",
+        "employment_risk": "High",
+        "income_stability_score": 0.28,
+        "anomaly_detected": true,
+        "completeness_score": 0.25
+      },
+      "result_preview": "{\"risk_score\": 100.0}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "extract_key_factors",
+      "args": {
+        "credit_score_risk": "High",
+        "loan_amount_risk": "High",
+        "dti_risk": "Medium",
+        "employment_risk": "High",
+        "anomaly_flags": [
+          "Loan amount of \u20b955,00,000 exceeds 10\u00d7 declared annual income of \u20b936,00,000",
+          "Declared income \u20b93,00,000/month significantly exceeds DB-verified income of \u20b938,000/month \u2014 critical income discrepancy"
+        ],
+        "completeness_flags": [
+          "Missing document: Form 16",
+          "Salary credits in last 12 months: only 9 out of 12 (irregular disbursements)",
+          "Salary consistency flagged as Irregular"
+        ]
+      },
+      "result_preview": "{\"key_decision_factors\": [\"High credit-score risk\", \"High loan-amount risk\", \"High employment risk\", \"2 anomaly flag(s)\", \"3 application completeness gap(s)\"]}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "classify_decision",
+      "args": {
+        "risk_score": 100.0,
+        "anomaly_detected": true,
+        "kyc_verified": true
+      },
+      "result_preview": "{\"classification\": \"Rejected\", \"confidence_level\": 0.9, \"reason\": \"risk_score >= 80\"}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T12:01:53.066260",
+      "classification": "Rejected",
+      "risk_score": 100.0
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T12:01:53.066994"
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "open_case",
+      "args": {
+        "applicant_id": "A1002",
+        "classification": "Rejected"
+      },
+      "result_preview": "{\"case_id\": \"CASE-FDBB9F5BBF\", \"timestamp\": \"2026-05-25T12:01:56.517935\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "send_notification",
+      "args": {
+        "case_id": "CASE-FDBB9F5BBF",
+        "applicant_id": "A1002",
+        "classification": "Rejected",
+        "message": "Dear Priya Sharma, thank you for applying for a loan with us. After a thorough review of your application (ID: A1002) for a loan of \u20b955,00,000, we regret to inform you that we are unable to approve your request at this time. Our assessment identified several concerns, including a mismatch between declared and verified income, a high loan-to-income ratio, a subprime credit score with a prior default on record, and incomplete documentation (missing Form 16). We encourage you to work towards strengthening your credit profile, regularising your income documentation, and reapplying in the future. If you have questions or would like guidance, please do not hesitate to contact our support team. We appreciate the opportunity to review your application and wish you all the best."
+      },
+      "result_preview": "{\"notification_sent\": true, \"channel\": \"email+sms\", \"timestamp\": \"2026-05-25T12:02:06.676246\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "record_action",
+      "args": {
+        "case_id": "CASE-FDBB9F5BBF",
+        "action": "Send Rejection Letter",
+        "details": {
+          "applicant_id": "A1002",
+          "loan_amount": 5500000.0,
+          "risk_score": 100.0,
+          "confidence_level": 0.9,
+          "classification": "Rejected",
+          "top_factors": [
+            "High credit-score risk (credit score 550, subprime band, 1 prior default, only 2 years of credit history)",
+            "High loan-amount risk (\u20b955,00,000 requested \u2014 exceeds 10\u00d7 declared annual income of \u20b936,00,000)",
+            "Critical income anomaly (declared \u20b93,00,000/month vs DB-verified \u20b938,000/month \u2014 ~8\u00d7 discrepancy)",
+            "High employment risk (1-year tenure, irregular salary credits \u2014 only 9 of 12 months)",
+            "Very low income stability score (0.28 out of 1.0)",
+            "Incomplete application (3 flags: missing Form 16, irregular salary disbursements, salary consistency flagged)"
+          ]
+        }
+      },
+      "result_preview": "{\"recorded\": true, \"timestamp\": \"2026-05-25T12:02:06.690475\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T12:02:16.602750",
+      "case_id": "CASE-FDBB9F5BBF"
+    }
+  ]
+}

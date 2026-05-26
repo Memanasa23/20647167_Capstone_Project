@@ -1,0 +1,72 @@
+{
+  "A1001": {
+    "applicant_id": "A1001",
+    "full_name": "Aarav Mehta",
+    "kyc_verified": true,
+    "years_of_employment": 7,
+    "monthly_income": 95000,
+    "salary_credits_last_12m": 12,
+    "salary_consistency": "Regular",
+    "bank_relationship_months": 60,
+    "prior_defaults": 0,
+    "previous_loans_closed": 2,
+    "credit_history_years": 8,
+    "missing_documents": []
+  },
+  "A1002": {
+    "applicant_id": "A1002",
+    "full_name": "Priya Sharma",
+    "kyc_verified": true,
+    "years_of_employment": 1,
+    "monthly_income": 38000,
+    "salary_credits_last_12m": 9,
+    "salary_consistency": "Irregular",
+    "bank_relationship_months": 14,
+    "prior_defaults": 1,
+    "previous_loans_closed": 0,
+    "credit_history_years": 2,
+    "missing_documents": ["Form 16"]
+  },
+  "A1003": {
+    "applicant_id": "A1003",
+    "full_name": "Rahul Verma",
+    "kyc_verified": false,
+    "years_of_employment": 4,
+    "monthly_income": 62000,
+    "salary_credits_last_12m": 11,
+    "salary_consistency": "Regular",
+    "bank_relationship_months": 24,
+    "prior_defaults": 0,
+    "previous_loans_closed": 1,
+    "credit_history_years": 5,
+    "missing_documents": ["Address Proof"]
+  },
+  "A1004": {
+    "applicant_id": "A1004",
+    "full_name": "Sneha Iyer",
+    "kyc_verified": true,
+    "years_of_employment": 12,
+    "monthly_income": 180000,
+    "salary_credits_last_12m": 12,
+    "salary_consistency": "Regular",
+    "bank_relationship_months": 96,
+    "prior_defaults": 0,
+    "previous_loans_closed": 3,
+    "credit_history_years": 14,
+    "missing_documents": []
+  },
+  "A1005": {
+    "applicant_id": "A1005",
+    "full_name": "Vikram Singh",
+    "kyc_verified": true,
+    "years_of_employment": 0,
+    "monthly_income": 0,
+    "salary_credits_last_12m": 0,
+    "salary_consistency": "None",
+    "bank_relationship_months": 6,
+    "prior_defaults": 2,
+    "previous_loans_closed": 0,
+    "credit_history_years": 1,
+    "missing_documents": ["Income Proof", "Employment Letter"]
+  }
+}

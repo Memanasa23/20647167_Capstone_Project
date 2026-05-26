@@ -1,0 +1,256 @@
+{
+  "application": {
+    "applicant_id": "A1001",
+    "age": 32,
+    "income": 300000.0,
+    "employment_type": "Salaried",
+    "credit_score": 650,
+    "loan_amount": 1500000.0,
+    "loan_tenure_months": 60,
+    "existing_liabilities": 10000.0,
+    "location": "Bengaluru",
+    "application_timestamp": "2026-05-25T09:48:07.759924Z"
+  },
+  "profile": {
+    "income_stability_score": 0.92,
+    "employment_risk": "Low",
+    "credit_history_summary": "8 years of credit history with 0 prior defaults and 2 successfully closed loans. Credit score of 650 indicates moderate creditworthiness with room for improvement.",
+    "application_completeness_flags": [],
+    "notes": "Aarav Mehta is a well-tenured salaried employee (7 years) with 12 out of 12 salary credits received in the last 12 months, reflecting strong income regularity. Bank relationship spans 60 months, further supporting stability. KYC is fully verified and all documents are in order. The only mild concern is the credit score of 650, which is moderate \u2014 but is offset by a clean repayment track record and no defaults. Existing liabilities (\u20b910,000/month) are minimal relative to declared income (\u20b995,000/month), yielding a healthy debt-to-income ratio."
+  },
+  "risk": {
+    "debt_to_income_ratio": 1.4,
+    "credit_score_risk_level": "Medium",
+    "loan_amount_risk": "Medium",
+    "anomaly_detected": false,
+    "anomaly_details": "",
+    "reasoning": "The credit score of 650 falls in the 650\u2013749 band, classified as Medium risk with an acceptable credit history and no prior defaults. The loan amount of \u20b915,00,000 sits in the Medium risk band (\u20b95,00,001\u2013\u20b925,00,000). However, the DTI evaluation is the most critical concern: with a monthly income of \u20b925,000, existing liabilities of \u20b910,000, and a new EMI of \u20b925,000, the DTI ratio computes to 1.4 \u2014 classified as High risk, meaning total debt obligations are 140% of monthly income, far exceeding safe thresholds. No anomaly flags were raised by the anomaly detection engine, and the applicant profile reflects strong employment stability and KYC compliance, but the severely adverse DTI ratio driven by the low monthly income relative to the loan size is a significant financial risk that warrants either a loan amount reduction, tenure extension, or income re-verification."
+  },
+  "decision": {
+    "classification": "Requires Manual Review",
+    "risk_score": 66.96,
+    "confidence_level": 0.8,
+    "key_decision_factors": [
+      "High debt-to-income ratio (1.4 \u2014 total obligations are 140% of monthly income)",
+      "Monthly income of \u20b925,000 is severely insufficient relative to the requested loan EMI of ~\u20b925,000",
+      "Loan amount of \u20b915,00,000 falls in the Medium risk band",
+      "Credit score of 650 is moderate (Medium risk), though supported by a clean repayment history and 0 defaults",
+      "Strong employment stability: Low employment risk, income stability score of 0.92",
+      "No anomalies detected; KYC fully verified and application is complete"
+    ],
+    "explanation": "Your application has been flagged for manual review primarily because your debt-to-income ratio of 1.40 far exceeds the safe threshold of 0.45 \u2014 your total monthly debt obligations (existing liabilities of \u20b910,000 plus a new EMI of approximately \u20b925,000) amount to 140% of your reported monthly income of \u20b925,000. Your credit score of 650 places you in a moderate risk category, though your clean repayment track record with 0 defaults across 8 years of credit history is a positive indicator. On the brighter side, your employment profile is strong \u2014 you are a well-tenured salaried professional with an income stability score of 0.92 and no KYC or documentation concerns. To improve your chances of approval, we recommend either providing evidence of additional income sources to support a higher effective income, reducing the requested loan amount, or extending the loan tenure to bring the DTI ratio within acceptable limits."
+  },
+  "compliance": {
+    "action_taken": "Route to Underwriter",
+    "notification_sent": true,
+    "case_id": "CASE-DFBF421C84",
+    "timestamp": "2026-05-25T09:49:10.067270",
+    "summary": "Applicant Aarav Mehta (A1001) applied for a \u20b915,00,000 salaried loan and received a 'Requires Manual Review' classification with a risk score of 66.96, primarily driven by a critically high debt-to-income ratio of 1.4 (140% of monthly income) despite strong employment stability, a clean repayment history, and full KYC compliance. The case has been routed to an underwriter for human evaluation, with recommendations to verify additional income sources or adjust the loan amount and tenure to bring the DTI within acceptable limits. The applicant has been notified via email and SMS with guidance on how to strengthen their application."
+  },
+  "audit_trail": [
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T09:48:07.764791"
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "get_applicant_record",
+      "args": {
+        "applicant_id": "A1001"
+      },
+      "result_preview": "{\"found\": true, \"applicant_id\": \"A1001\", \"full_name\": \"Aarav Mehta\", \"kyc_verified\": true, \"years_of_employment\": 7, \"monthly_income\": 95000, \"salary_credits_last_12m\": 12, \"salary_consistency\": \"Regular\", \"bank_relationship_months\": 60, \"prior_defaults\": 0, \"previous_loans_closed\": 2, \"credit_history_years\": 8, \"missing_documents\": []}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "tool": "check_document_completeness",
+      "args": {
+        "applicant_id": "A1001"
+      },
+      "result_preview": "{\"complete\": true, \"missing\": []}",
+      "error": false
+    },
+    {
+      "agent": "ApplicantProfileAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T09:48:19.698290",
+      "employment_risk": "Low"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T09:48:19.699647"
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_credit_score_band",
+      "args": {
+        "credit_score": 650
+      },
+      "result_preview": "{\"min\": 650, \"max\": 749, \"risk_level\": \"Medium\", \"description\": \"Acceptable credit history\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "get_loan_amount_band",
+      "args": {
+        "loan_amount": 1500000
+      },
+      "result_preview": "{\"min\": 500001, \"max\": 2500000, \"risk_level\": \"Medium\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "detect_anomalies",
+      "args": {
+        "application": {
+          "applicant_id": "A1001",
+          "age": 32,
+          "income": 300000.0,
+          "employment_type": "Salaried",
+          "credit_score": 650,
+          "loan_amount": 1500000.0,
+          "loan_tenure_months": 60,
+          "existing_liabilities": 10000.0,
+          "location": "Bengaluru",
+          "application_timestamp": "2026-05-25T09:48:07.759924Z"
+        }
+      },
+      "result_preview": "{\"anomaly_detected\": false, \"flags\": []}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "tool": "evaluate_dti",
+      "args": {
+        "monthly_income": 25000,
+        "existing_liabilities": 10000,
+        "new_emi": 25000
+      },
+      "result_preview": "{\"dti\": 1.4, \"risk_level\": \"High\"}",
+      "error": false
+    },
+    {
+      "agent": "FinancialRiskAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T09:48:47.214191",
+      "dti": 1.4,
+      "anomaly": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T09:48:47.214940"
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "compute_risk_score",
+      "args": {
+        "credit_score_risk": "Medium",
+        "loan_amount_risk": "Medium",
+        "dti_risk": "High",
+        "employment_risk": "Low",
+        "income_stability_score": 0.92,
+        "anomaly_detected": false,
+        "completeness_score": 1.0
+      },
+      "result_preview": "{\"risk_score\": 66.96}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "extract_key_factors",
+      "args": {
+        "credit_score_risk": "Medium",
+        "loan_amount_risk": "Medium",
+        "dti_risk": "High",
+        "employment_risk": "Low",
+        "anomaly_flags": [],
+        "completeness_flags": []
+      },
+      "result_preview": "{\"key_decision_factors\": [\"High debt-to-income ratio\"]}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "tool": "classify_decision",
+      "args": {
+        "risk_score": 66.96,
+        "anomaly_detected": false,
+        "kyc_verified": true
+      },
+      "result_preview": "{\"classification\": \"Requires Manual Review\", \"confidence_level\": 0.8, \"reason\": \"risk_score in review band or anomaly flagged\"}",
+      "error": false
+    },
+    {
+      "agent": "LoanDecisionAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T09:49:06.425086",
+      "classification": "Requires Manual Review",
+      "risk_score": 66.96
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "started",
+      "timestamp": "2026-05-25T09:49:06.426613"
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "open_case",
+      "args": {
+        "applicant_id": "A1001",
+        "classification": "Requires Manual Review"
+      },
+      "result_preview": "{\"case_id\": \"CASE-DFBF421C84\", \"timestamp\": \"2026-05-25T09:49:10.067270\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "send_notification",
+      "args": {
+        "case_id": "CASE-DFBF421C84",
+        "applicant_id": "A1001",
+        "classification": "Requires Manual Review",
+        "message": "Dear Aarav Mehta, thank you for your loan application (Case ID: CASE-DFBF421C84) for \u20b915,00,000. After an initial assessment, your application has been referred for manual review by our underwriting team. While your employment profile and repayment history are strong positives, our system has flagged a high debt-to-income ratio that requires closer human evaluation. To help expedite the review, you may wish to provide evidence of any additional income sources, or consider adjusting your requested loan amount or tenure. Our team will reach out to you shortly with next steps. We appreciate your patience and the trust you have placed in us."
+      },
+      "result_preview": "{\"notification_sent\": true, \"channel\": \"email+sms\", \"timestamp\": \"2026-05-25T09:49:19.639543\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "tool": "record_action",
+      "args": {
+        "case_id": "CASE-DFBF421C84",
+        "action": "Route to Underwriter",
+        "details": {
+          "applicant_id": "A1001",
+          "loan_amount": 1500000.0,
+          "risk_score": 66.96,
+          "confidence_level": 0.8,
+          "top_factors": [
+            "High debt-to-income ratio (1.4 \u2014 total obligations are 140% of monthly income)",
+            "Monthly income of \u20b925,000 is severely insufficient relative to the requested loan EMI of ~\u20b925,000",
+            "Loan amount of \u20b915,00,000 falls in the Medium risk band",
+            "Credit score of 650 is moderate (Medium risk), though supported by a clean repayment history and 0 defaults",
+            "Strong employment stability: Low employment risk, income stability score of 0.92",
+            "No anomalies detected; KYC fully verified and application is complete"
+          ],
+          "recommended_actions": [
+            "Income re-verification or submission of additional income proof",
+            "Consider loan amount reduction",
+            "Consider tenure extension to reduce EMI and improve DTI ratio"
+          ]
+        }
+      },
+      "result_preview": "{\"recorded\": true, \"timestamp\": \"2026-05-25T09:49:19.650792\"}",
+      "error": false
+    },
+    {
+      "agent": "ComplianceAgent",
+      "status": "completed",
+      "timestamp": "2026-05-25T09:49:24.249180",
+      "case_id": "CASE-DFBF421C84"
+    }
+  ]
+}
